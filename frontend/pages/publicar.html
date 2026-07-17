@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar Mascota</title>
+    <link rel="icon" href="../assets/pet.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../src/output.css">
+</head>
+
+<body class="bg-orange-50 min-h-screen text-gray-900 antialiased">
+    <!-- Header -->
+    <header class="bg-orange-50/95 backdrop-blur fixed top-0 z-20 w-full border-b border-orange-100 shadow-sm">
+        <nav class="max-w-7xl mx-auto flex flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div class="flex items-center justify-center gap-3 lg:justify-start">
+                <div class="h-11 w-11 sm:h-14 sm:w-14">
+                    <img src="../assets/logo.png" alt="Logo de PetAdopt" class="w-full h-full object-contain" />
+                </div>
+                <span class="text-lg font-bold tracking-wide sm:text-xl">PetAdopt</span>
+            </div>
+
+            <div class="flex w-full items-center justify-center gap-2 sm:gap-3 lg:w-auto lg:justify-end">
+                <a href="login.html" class="rounded-full px-3 py-2 text-sm transition-colors duration-200 hover:bg-gray-200">Iniciar Sesión</a>
+                <a href="register.html" class="rounded-full bg-[#EA7C2E] px-3 py-2 text-sm font-semibold text-white shadow-sm">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-36 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-gray-200">
+            <div class="mb-4">
+                <h1 class="text-2xl font-bold text-gray-800">Publica una mascota para adopción</h1>
+                <p class="text-sm text-gray-600 mt-1">Comparte la historia, fotos y datos de la mascota para ayudar a encontrarle un hogar responsable.</p>
+                <p class="text-xs text-gray-500 mt-2">Antes de publicar: fotos claras, información veraz.</p>
+            </div>
+
+            <form id="form-publicar-mascota" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="nombre-mascota" class="block text-sm font-medium text-gray-700">Nombre</label>
+                        <input id="nombre-mascota" name="nombre-mascota" placeholder="Nombre de la mascota" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" />
+                    </div>
+                    <div>
+                        <label for="tipo-mascota" class="block text-sm font-medium text-gray-700">Tipo</label>
+                        <select id="tipo-mascota" name="tipo-mascota" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm">
+                            <option value="">Selecciona</option>
+                            <option value="perro">Perro</option>
+                            <option value="gato">Gato</option>
+                            <option value="ave">Ave</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="edad-mascota" class="block text-sm font-medium text-gray-700">Edad</label>
+                        <input id="edad-mascota" name="edad-mascota" placeholder="Ej. 2 años" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" />
+                    </div>
+                    <div>
+                        <label for="tamano-mascota" class="block text-sm font-medium text-gray-700">Tamaño</label>
+                        <select id="tamano-mascota" name="tamano-mascota" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm">
+                            <option value="">Selecciona</option>
+                            <option value="pequeno">Pequeño</option>
+                            <option value="mediano">Mediano</option>
+                            <option value="grande">Grande</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="temperamento-mascota" class="block text-sm font-medium text-gray-700">Temperamento</label>
+                    <select id="temperamento-mascota" name="temperamento-mascota" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm">
+                        <option value="">Selecciona</option>
+                        <option value="jugueton">Juguetón</option>
+                        <option value="tranquilo">Tranquilo</option>
+                        <option value="protector">Protector</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="historia-mascota" class="block text-sm font-medium text-gray-700">Descripción</label>
+                    <textarea id="historia-mascota" name="historia-mascota" rows="5" placeholder="Cuenta cómo es, qué necesita y por qué merece un hogar." class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ubicacion-mascota" class="block text-sm font-medium text-gray-700">Ubicación</label>
+                        <input id="ubicacion-mascota" name="ubicacion-mascota" placeholder="Ciudad / Zona" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" />
+                    </div>
+                    <div>
+                        <label for="foto-mascota" class="block text-sm font-medium text-gray-700">Foto (opcional)</label>
+                        <input id="foto-mascota" name="foto-mascota" type="file" accept="image/*" class="mt-1 w-full text-sm" />
+                    </div>
+                </div>
+
+                <div class="flex gap-3 justify-end">
+                    <button type="reset" class="rounded-xl border border-gray-200 px-4 py-2 text-sm">Limpiar</button>
+                    <button type="submit" class="rounded-xl bg-[#EA7C2E] px-4 py-2 text-sm font-semibold text-white">Publicar mascota</button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="revelar bg-white rounded-2xl p-6 shadow-sm border border-gray-200">
+            <div class="mb-4">
+                <h2 class="text-lg font-bold">Vista previa</h2>
+                <p class="text-sm text-gray-600">Así se verá la tarjeta antes de publicar.</p>
+            </div>
+
+            <article class="preview-card rounded-lg border border-gray-100 overflow-hidden">
+                <div class="preview-imagen bg-gray-50 h-40 flex items-center justify-center" id="preview-placeholder">Sin foto</div>
+                <img id="preview-image" alt="Vista previa de la mascota" style="display:none; max-width:100%;" />
+                <div class="p-4">
+                    <h3 id="preview-nombre" class="text-lg font-bold">Nombre de la mascota</h3>
+                    <p id="preview-tipo" class="text-sm text-gray-600">Tipo: pendiente</p>
+                    <p id="preview-detalle" class="text-sm text-gray-600">Edad, tamaño y temperamento aparecerán aquí.</p>
+                    <p id="preview-ubicacion" class="text-sm text-gray-600">Ubicación: pendiente</p>
+                    <p id="preview-historia" class="text-sm text-gray-600">Tu descripción ayudará a que más personas conecten con la historia de esta mascota.</p>
+                </div>
+            </article>
+
+            <div class="mt-4 text-sm text-gray-700">
+                <h3 class="font-semibold">Antes de enviar</h3>
+                <ul class="list-disc list-inside">
+                    <li>Usa una foto clara y bien iluminada.</li>
+                    <li>Escribe una descripción breve pero honesta.</li>
+                    <li>Verifica el teléfono antes de publicar.</li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-12">
+            <p class="text-center text-gray-500 text-xs sm:text-sm">&copy; 2026 PetAdopt. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/publicar.js"></script>
+    <script>
+        (function(){
+            const form = document.getElementById('form-publicar-mascota');
+            const foto = document.getElementById('foto-mascota');
+            const previewPlaceholder = document.getElementById('preview-placeholder');
+            const previewImage = document.getElementById('preview-image');
+            const previewNombre = document.getElementById('preview-nombre');
+            const previewTipo = document.getElementById('preview-tipo');
+            const previewDetalle = document.getElementById('preview-detalle');
+            const previewUbicacion = document.getElementById('preview-ubicacion');
+            const previewHistoria = document.getElementById('preview-historia');
+
+            if (!form) return;
+
+            const campos = {
+                nombre: document.getElementById('nombre-mascota'),
+                tipo: document.getElementById('tipo-mascota'),
+                edad: document.getElementById('edad-mascota'),
+                tamano: document.getElementById('tamano-mascota'),
+                temperamento: document.getElementById('temperamento-mascota'),
+                ubicacion: document.getElementById('ubicacion-mascota'),
+                historia: document.getElementById('historia-mascota')
+            };
+
+            const traducir = (v) => ({ perro: 'Perro', gato: 'Gato', ave: 'Ave', otro: 'Otro', pequeno: 'Pequeño', mediano: 'Mediano', grande: 'Grande', macho: 'Macho', hembra: 'Hembra', tranquilo: 'Tranquilo', jugueton: 'Juguetón', protector: 'Protector', cariñoso: 'Cariñoso' }[v] || v || 'pendiente');
+
+            const actualizar = () => {
+                if (previewNombre) previewNombre.textContent = (campos.nombre && campos.nombre.value.trim()) || 'Nombre de la mascota';
+                if (previewTipo) previewTipo.textContent = `Tipo: ${traducir(campos.tipo && campos.tipo.value)}`;
+                if (previewDetalle) previewDetalle.textContent = `${(campos.edad && campos.edad.value.trim()) || 'Edad pendiente'} · ${traducir(campos.tamano && campos.tamano.value)} · ${traducir(campos.temperamento && campos.temperamento.value)}`;
+                if (previewUbicacion) previewUbicacion.textContent = `Ubicación: ${(campos.ubicacion && campos.ubicacion.value.trim()) || 'pendiente'}`;
+                if (previewHistoria) previewHistoria.textContent = (campos.historia && campos.historia.value.trim()) || 'Tu descripción ayudará a que más personas conecten con la historia de esta mascota.';
+            };
+
+            Object.values(campos).forEach(c => { if (c) c.addEventListener('input', actualizar); });
+
+            if (foto) {
+                foto.addEventListener('change', () => {
+                    const f = foto.files && foto.files[0];
+                    if (!f) { previewImage.removeAttribute('src'); previewImage.style.display = 'none'; previewPlaceholder.style.display = 'flex'; return; }
+                    const reader = new FileReader();
+                    reader.onload = () => { previewImage.src = reader.result; previewImage.style.display = 'block'; previewPlaceholder.style.display = 'none'; };
+                    reader.readAsDataURL(f);
+                });
+            }
+
+            form.addEventListener('submit', (e) => { e.preventDefault(); alert('Publicación lista. Conecta backend para guardar.'); });
+            form.addEventListener('reset', () => { setTimeout(() => { previewImage.removeAttribute('src'); previewImage.style.display = 'none'; previewPlaceholder.style.display = 'flex'; actualizar(); }, 0); });
+
+            actualizar();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Veterinarias</title>
+    <link rel="icon" href="../assets/pet.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../src/output.css">
+</head>
+
+<body class="bg-orange-50 min-h-screen max-w-screen overflow-x-hidden text-gray-900 antialiased">
+    <!-- Header donde esta la barra de navegacion -->
+    <header class="bg-orange-50/95 backdrop-blur fixed top-0 z-20 w-full border-b border-orange-100 shadow-sm">
+      <nav
+        class="max-w-7xl mx-auto flex flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+      >
+        <div class="flex items-center justify-center gap-3 lg:justify-start">
+          <div class="h-11 w-11 sm:h-14 sm:w-14">
+            <img
+              src="../assets/logo.png"
+              alt="Logo de PetAdopt"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <span class="text-lg font-bold tracking-wide sm:text-xl"
+            >PetAdopt</span
+          >
+        </div>
+
+        <ul
+          class="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-800 sm:gap-3 lg:flex-nowrap lg:justify-start lg:gap-5"
+        >
+          <li>
+            <a
+              href="../../index.html"
+              class="rounded-full px-3 py-2 transition-colors duration-200 hover:bg-gray-200"
+              >Inicio</a
+            >
+          </li>
+          <li>
+            <a
+              href="catalogo.html"
+              class="rounded-full px-3 py-2 transition-colors duration-200 hover:bg-gray-200"
+              >Catálogo</a
+            >
+          </li>
+          <li>
+            <a
+              href="refugios.html"
+              class="rounded-full px-3 py-2 transition-colors duration-200 hover:bg-gray-200"
+              >Refugios</a
+            >
+          </li>
+          <li>
+            <a
+              href="veterinarias.html"
+              class="rounded-full bg-amber-500/20 px-3 py-2 text-[#EA7C2E] transition-colors duration-200 hover:bg-amber-500/30"
+              >Veterinarias</a
+            >
+          </li>
+        </ul>
+
+        <div
+          class="flex w-full items-center justify-center gap-2 sm:gap-3 lg:w-auto lg:justify-end"
+        >
+          <a
+            href="login.html"
+            class="rounded-full px-3 py-2 text-sm transition-colors duration-200 hover:bg-gray-200 sm:text-base"
+            >Iniciar Sesión</a
+          >
+          <a
+            href="register.html"
+            class="rounded-full px-3 py-2 text-sm transition-colors duration-200 hover:bg-gray-200 sm:text-base"
+            >Registrarse</a
+          >
+        </div>
+      </nav>
+    </header>
+    <!-- Portada -->
+    <section class="w-full mt-36 md:mt-40 lg:mt-20 bg-[#EA7C2E] relative flex flex-col items-center justify-center py-16 sm:py-20">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h1 class="text-white text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">Veterinarias Recomendadas</h1>
+        <p class="mt-3 text-white text-sm sm:text-base md:text-lg">Encuentra veterinarias confiables, servicios y atención para tus mascotas en Chimbote y Nuevo Chimbote.</p>
+      </div>
+    </section>
+
+    <!-- Únete a la red -->
+    <section class="bg-orange-50 py-8 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between my-2">
+            <div class="max-w-3xl">
+              <h2 class="text-2xl font-bold text-gray-800">Únete a nuestra red</h2>
+              <p class="mt-3 text-sm text-gray-600 sm:text-base">Si representas a una veterinaria en Chimbote o Nuevo Chimbote, regístrate para que más personas puedan conocer tu labor, ofrecer servicios y apoyarte.</p>
+            </div>
+
+            <div class="w-full sm:w-auto">
+              <a
+                href="register.html?rol=veterinaria"
+                class="inline-flex h-10 items-center justify-center gap-3 rounded-xl bg-[#EA7C2E] px-5 text-sm font-semibold text-white shadow-md transition hover:bg-orange-600 w-full sm:w-auto sm:min-w-40 md:min-w-50"
+              >
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </span>
+                Registrar mi veterinaria
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- No hay veterinarias registradas (se oculta automáticamente si sí hay) -->
+    <section id="directorio-vacio" class="bg-orange-50 pb-6 sm:pb-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="revelar rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm sm:p-8">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-orange-100 text-[#EA7C2E]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-8 w-8 text-[#EA7C2E]" fill="currentColor" aria-hidden="true">
+              <path d="M142.4 21.9c5.6 16.8-3.5 34.9-20.2 40.5L96 71.1V192c0 53 43 96 96 96s96-43 96-96V71.1l-26.1-8.7c-16.8-5.6-25.8-23.7-20.2-40.5s23.7-25.8 40.5-20.2l26.1 8.7c26.1 8.7 43.7 33.1 43.7 60.7V192c0 77.2-54.6 141.6-127.3 156.7C231 404.6 278.4 448 336 448c61.9 0 112-50.1 112-112v-70.7c-28.3-12.3-48-40.5-48-73.3c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3V336c0 97.2-78.8 176-176 176c-92.9 0-168.9-71.9-175.5-163.1C87.2 334.2 32 269.6 32 192V71.1c0-27.5 17.6-52 43.8-60.7l26.1-8.7c16.8-5.6 34.9 3.5 40.5 20.2zM480 224a32 32 0 1 0 0-64a32 32 0 1 0 0 64z"/>
+            </svg>
+          </div>
+          <h2 class="mt-4 text-xl font-bold text-gray-800 sm:text-2xl">No hay veterinarias registradas</h2>
+          <p class="mx-auto mt-2 max-w-2xl text-sm text-gray-600 sm:text-base mb-2">
+            Actualmente no tenemos veterinarias registradas y aprobadas para mostrar.
+              Sé el primero en unirte a nuestra red.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid de veterinarias: se llena dinámicamente desde la base de datos vía directorio.js -->
+    <section class="bg-orange-50 pb-10 sm:pb-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div id="directorio-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <footer class="bg-white text-gray-900">
+      <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-12 md:py-16">
+        <div
+          class="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-12 lg:grid-cols-4"
+        >
+          <!-- Marca -->
+          <div
+            class="flex flex-col items-center space-y-4 text-center sm:space-y-6"
+          >
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 sm:h-12 sm:w-12">
+                <img
+                  src="../assets/logo.png"
+                  alt="Logo de PetAdopt"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold">PetAdopt</h3>
+            </div>
+            <p class="px-2 text-xs leading-relaxed text-gray-600 sm:text-sm">
+              Conectando corazones con patitas. Ayudamos a encontrar hogares
+              amorosos para mascotas en Chimbote y Nuevo Chimbote.
+            </p>
+          </div>
+
+          <!-- Enlaces Rápidos -->
+          <div
+            class="flex flex-col items-center space-y-4 text-center sm:space-y-6"
+          >
+            <h4 class="text-base font-semibold text-[#EA7C2E] sm:text-lg">
+              Enlaces Rápidos
+            </h4>
+            <ul class="space-y-2 sm:space-y-3">
+              <li>
+                <a
+                  href="catalogo.html"
+                  class="text-xs text-gray-600 transition-colors duration-200 hover:text-orange-500 sm:text-sm"
+                  >Catálogo de Adopción</a
+                >
+              </li>
+              <li>
+                <a
+                  href="refugios.html"
+                  class="text-xs text-gray-600 transition-colors duration-200 hover:text-orange-500 sm:text-sm"
+                  >Refugios</a
+                >
+              </li>
+              <li>
+                <a
+                  href="veterinarias.html"
+                  class="text-xs text-gray-600 transition-colors duration-200 hover:text-orange-500 sm:text-sm"
+                  >Veterinarias</a
+                >
+              </li>
+              <li>
+                <a
+                  href="register.html"
+                  class="text-xs text-gray-600 transition-colors duration-200 hover:text-orange-500 sm:text-sm"
+                  >Mi Perfil</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contacto -->
+          <div
+            class="flex flex-col items-center space-y-4 text-center sm:space-y-6"
+          >
+            <h4 class="text-base font-semibold text-[#EA7C2E] sm:text-lg">
+              Contacto
+            </h4>
+            <ul class="space-y-3 sm:space-y-4">
+              <li class="flex items-center gap-2 sm:gap-3">
+                <span class="text-[#EA7C2E] text-lg sm:text-xl">📍</span>
+                <span class="text-gray-600 text-xs sm:text-sm"
+                  >Chimbote y Nuevo Chimbote, Perú</span
+                >
+              </li>
+              <li class="flex items-center gap-2 sm:gap-3">
+                <span class="text-[#EA7C2E] text-lg sm:text-xl">📞</span>
+                <span class="text-gray-600 text-xs sm:text-sm"
+                  >(+51) 923314815</span
+                >
+              </li>
+              <li class="flex items-center gap-2 sm:gap-3">
+                <span class="text-[#EA7C2E] text-lg sm:text-xl">✉️</span>
+                <span class="text-gray-600 text-xs sm:text-sm"
+                  >info@petadopt.com</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Redes Sociales -->
+          <div
+            class="flex flex-col items-center space-y-4 text-center sm:space-y-6"
+          >
+            <h4 class="text-base font-semibold text-[#EA7C2E] sm:text-lg">
+              Síguenos
+            </h4>
+            <div class="flex gap-3 sm:gap-4">
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar Facebook de PetAdopt"
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-gray-700 transition-all duration-300 hover:scale-110 hover:bg-[#EA7C2E] hover:text-white sm:h-12 sm:w-12"
+              >
+                <svg
+                  class="w-4 h-4 sm:w-5 sm:h-5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar Instagram de PetAdopt"
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-gray-700 transition-all duration-300 hover:scale-110 hover:bg-[#EA7C2E] hover:text-white sm:h-12 sm:w-12"
+              >
+                <svg
+                  class="w-4 h-4 sm:w-5 sm:h-5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073-1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+          <p class="text-center text-gray-500 text-xs sm:text-sm">
+            &copy; 2026 PetAdopt. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+  <script src="../js/main.js"></script>
+  <script src="../js/directorio.js"></script>
+</body>
+
+</html>

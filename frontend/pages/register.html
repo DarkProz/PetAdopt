@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Register</title>
+  <link rel="icon" href="../assets/pet.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../src/output.css" />
+</head>
+<body class="bg-orange-50 min-h-screen text-gray-900 antialiased">
+  <header class="bg-orange-50/95 backdrop-blur fixed top-0 z-20 w-full border-b border-orange-100 shadow-sm">
+    <nav class="max-w-7xl mx-auto flex flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+      <div class="flex items-center justify-center gap-3 lg:justify-start">
+        <div class="h-11 w-11 sm:h-14 sm:w-14">
+          <img src="../assets/logo.png" alt="Logo de PetAdopt" class="w-full h-full object-contain" />
+        </div>
+        <span class="text-lg font-bold tracking-wide sm:text-xl">PetAdopt</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-36 pb-12">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="rounded-2xl bg-white p-6 shadow-sm border border-gray-200">
+        <div class="flex flex-col items-center">
+          <div class="h-14 w-14 rounded-full bg-orange-100 flex items-center justify-center mb-3">
+            <img src="../assets/logo.png" alt="Logo" class="h-10 w-10 object-contain" />
+          </div>
+          <h1 class="text-2xl font-bold text-gray-800">Crear cuenta</h1>
+          <p class="text-sm text-gray-600 mt-2 text-center">Elige el tipo de registro y completa el formulario correspondiente según la entidad.</p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="tipo-registro" class="block text-sm font-medium text-gray-700">Tipo de registro *</label>
+            <select id="tipo-registro" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm">
+              <option value="adoptante">Adoptante</option>
+              <option value="refugio">Refugio</option>
+              <option value="veterinaria">Veterinaria</option>
+            </select>
+          </div>
+
+          <div id="registro-modo-descripcion" class="rounded-xl border border-orange-100 bg-orange-50 px-4 py-3 text-sm text-gray-700 flex items-center">
+            Crea tu cuenta personal para adoptar y publicar mascotas.
+          </div>
+        </div>
+
+        <div id="registro-alerta" role="alert" aria-live="assertive" hidden class="mt-4"></div>
+
+        <form id="formulario-registro" novalidate class="mt-6 grid grid-cols-1 gap-4">
+          <section data-modo="adoptante" class="grid grid-cols-1 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nombres-registro" class="block text-sm font-medium text-gray-700">Nombres *</label>
+                <input type="text" id="nombres-registro" placeholder="Nombres completos" autocomplete="given-name" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-nombres-registro" />
+                <span id="error-nombres-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+
+              <div>
+                <label for="apellidos-registro" class="block text-sm font-medium text-gray-700">Apellidos *</label>
+                <input type="text" id="apellidos-registro" placeholder="Apellidos completos" autocomplete="family-name" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-apellidos-registro" />
+                <span id="error-apellidos-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="correo-registro" class="block text-sm font-medium text-gray-700">Correo electrónico *</label>
+                <input type="email" id="correo-registro" placeholder="Correo electrónico" autocomplete="email" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-correo-registro" />
+                <span id="error-correo-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+
+              <div>
+                <label for="telefono-registro" class="block text-sm font-medium text-gray-700">Teléfono *</label>
+                <input type="tel" id="telefono-registro" placeholder="Número de teléfono" autocomplete="tel" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-telefono-registro" />
+                <span id="error-telefono-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="direccion-registro" class="block text-sm font-medium text-gray-700">Dirección / Zona *</label>
+                <input type="text" id="direccion-registro" placeholder="Dirección completa" autocomplete="street-address" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-direccion-registro" />
+                <span id="error-direccion-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+
+              <div>
+                <label for="contrasena-registro" class="block text-sm font-medium text-gray-700">Contraseña *</label>
+                <input type="password" id="contrasena-registro" placeholder="Contraseña" autocomplete="new-password" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="ayuda-contrasena error-contrasena-registro" />
+                <span id="ayuda-contrasena" class="text-xs text-gray-500">Usa al menos 8 caracteres con letras y números.</span>
+                <span id="error-contrasena-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="confirmar-contrasena-registro" class="block text-sm font-medium text-gray-700">Confirmar contraseña *</label>
+                <input type="password" id="confirmar-contrasena-registro" placeholder="Confirmar contraseña" autocomplete="new-password" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-confirmar-contrasena-registro" />
+                <span id="error-confirmar-contrasena-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+            </div>
+          </section>
+
+          <section data-modo="organizacion" class="hidden grid grid-cols-1 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="organizacion-registro" class="block text-sm font-medium text-gray-700">Nombre de la organización *</label>
+                <input type="text" id="organizacion-registro" placeholder="Nombre del refugio o veterinaria" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-organizacion-registro" />
+                <span id="error-organizacion-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+
+              <div>
+                <label for="direccion-organizacion-registro" class="block text-sm font-medium text-gray-700">Dirección *</label>
+                <input type="text" id="direccion-organizacion-registro" placeholder="Dirección completa" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-direccion-organizacion-registro" />
+                <span id="error-direccion-organizacion-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="correo-organizacion-registro" class="block text-sm font-medium text-gray-700">Correo electrónico *</label>
+                <input type="email" id="correo-organizacion-registro" placeholder="Correo de contacto" autocomplete="email" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-correo-organizacion-registro" />
+                <span id="error-correo-organizacion-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+
+              <div>
+                <label for="telefono-organizacion-registro" class="block text-sm font-medium text-gray-700">Teléfono *</label>
+                <input type="tel" id="telefono-organizacion-registro" placeholder="Número de contacto" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-telefono-organizacion-registro" />
+                <span id="error-telefono-organizacion-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contrasena-organizacion-registro" class="block text-sm font-medium text-gray-700">Contraseña *</label>
+                <input type="password" id="contrasena-organizacion-registro" placeholder="Contraseña" autocomplete="new-password" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-contrasena-organizacion-registro" />
+                <span id="error-contrasena-organizacion-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+
+              <div>
+                <label for="foto-fachada-registro" class="block text-sm font-medium text-gray-700">Foto de fachada</label>
+                <input type="file" id="foto-fachada-registro" accept="image/*" class="mt-1 w-full text-sm text-gray-700" />
+                <p class="mt-1 text-xs text-gray-500">Opcional. Sube una imagen clara de la fachada para mostrarla en el directorio.</p>
+              </div>
+            </div>
+
+            <div id="campos-refugio" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="capacidad-registro" class="block text-sm font-medium text-gray-700">Capacidad aproximada *</label>
+                <input type="number" id="capacidad-registro" min="0" placeholder="Cantidad de animales" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-capacidad-registro" />
+                <span id="error-capacidad-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+
+              <div>
+                <label for="descripcion-registro" class="block text-sm font-medium text-gray-700">Descripción *</label>
+                <input type="text" id="descripcion-registro" placeholder="Describe tu refugio" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-descripcion-registro" />
+                <span id="error-descripcion-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+            </div>
+
+            <div id="campos-veterinaria" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="horario-registro" class="block text-sm font-medium text-gray-700">Horario *</label>
+                <input type="text" id="horario-registro" placeholder="Ej. Lun-Sáb 8:00 a 20:00" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-horario-registro" />
+                <span id="error-horario-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+
+              <div>
+                <label for="servicios-registro" class="block text-sm font-medium text-gray-700">Servicios *</label>
+                <input type="text" id="servicios-registro" placeholder="Consulta, vacunación, cirugía..." class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-describedby="error-servicios-registro" />
+                <span id="error-servicios-registro" role="alert" hidden class="text-sm text-red-600"></span>
+              </div>
+            </div>
+          </section>
+
+          <div>
+            <button id="registro-submit" class="w-full rounded-xl bg-[#EA7C2E] px-4 py-2 text-sm font-semibold text-white" type="submit">Registrarme como adoptante</button>
+          </div>
+
+          <p class="text-center text-sm text-gray-600">¿Ya tienes una cuenta? <a href="login.html" class="text-orange-600 font-semibold">Inicia sesión aquí</a></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-12">
+      <p class="text-center text-gray-500 text-xs sm:text-sm">&copy; 2026 PetAdopt. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../js/register.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Login</title>
+    <link rel="icon" href="../assets/pet.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../src/output.css">
+</head>
+
+<body class="bg-orange-50 min-h-screen text-gray-900 antialiased">
+    <!-- Header -->
+    <header class="bg-orange-50/95 backdrop-blur fixed top-0 z-20 w-full border-b border-orange-100 shadow-sm">
+        <nav class="max-w-7xl mx-auto flex flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div class="flex items-center justify-center gap-3 lg:justify-start">
+                <div class="h-11 w-11 sm:h-14 sm:w-14">
+                    <img src="../assets/logo.png" alt="Logo de PetAdopt" class="w-full h-full object-contain" />
+                </div>
+                <span class="text-lg font-bold tracking-wide sm:text-xl">PetAdopt</span>
+            </div>
+
+            <div class="flex w-full items-center justify-center gap-2 sm:gap-3 lg:w-auto lg:justify-end">
+                <a href="register.html" class="rounded-full bg-[#EA7C2E] px-3 py-2 text-sm font-semibold text-white shadow-sm">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-36">
+        <div class="max-w-md mx-auto px-4">
+            <div class="rounded-2xl bg-white p-6 shadow-sm border border-gray-200">
+                <div class="flex flex-col items-center">
+                    <div class="h-16 w-16 rounded-full bg-orange-100 flex items-center justify-center mb-4">
+                        <img src="../assets/logo.png" alt="Logo" class="h-10 w-10 object-contain" />
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Iniciar sesión</h1>
+                    <p class="text-sm text-gray-600 mt-2">Ingrese a su cuenta de PetAdopt</p>
+                </div>
+
+                <!-- CAMBIO AQUÍ: Se agregó id="form-login" -->
+                <form id="form-login" class="mt-6 space-y-4" novalidate>
+                    <div>
+                        <label for="correo-login" class="sr-only">Correo electrónico</label>
+                        <input id="correo-login" name="correo-login" type="email" autocomplete="email" placeholder="Correo electrónico" class="w-full rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-200" />
+                    </div>
+
+                    <div>
+                        <label for="contrasena-login" class="sr-only">Contraseña</label>
+                        <input id="contrasena-login" name="contrasena-login" type="password" autocomplete="current-password" placeholder="Contraseña" class="w-full rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-200" />
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <a href="#" class="text-sm text-orange-600 hover:underline">¿Olvidaste tu contraseña?</a>
+                        <button type="submit" class="rounded-xl bg-[#EA7C2E] px-4 py-2 text-sm font-semibold text-white shadow-md">Iniciar sesión</button>
+                    </div>
+
+                    <p class="text-center text-sm text-gray-600">¿No tienes una cuenta? <a href="register.html" class="text-orange-600 font-semibold">Regístrate</a></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-12">
+            <p class="text-center text-gray-500 text-xs sm:text-sm">&copy; 2026 PetAdopt. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+  <script src="../js/main.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+
+</html>
