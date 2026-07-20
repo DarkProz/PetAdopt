@@ -111,20 +111,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   <div role="dialog" aria-modal="true" aria-labelledby="modal-titulo" class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
   <button id="modal-cerrar" aria-label="Cerrar" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600 text-xl leading-none">&times;</button>
   <h2 id="modal-titulo" class="text-xl font-bold text-gray-800 mb-1">Solicitar adopción de <span id="modal-nombre"></span></h2>
-  <p class="text-sm text-gray-500 mb-5">Completa tus datos y nos pondremos en contacto contigo.</p>
+  <p class="text-sm text-gray-500 mb-5">Enviaremos tu solicitud con los datos de tu cuenta.</p>
   <div id="modal-alerta" class="hidden bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-xl text-xs mb-3"></div>
   <form id="form-adopcion" novalidate class="space-y-3">
+  <div class="rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700 space-y-1">
+  <p class="flex justify-between"><span class="text-gray-500">Nombre</span> <span id="adop-resumen-nombre" class="font-medium"></span></p>
+  <p class="flex justify-between"><span class="text-gray-500">Correo</span> <span id="adop-resumen-correo" class="font-medium"></span></p>
+  <p class="flex justify-between"><span class="text-gray-500">Teléfono</span> <span id="adop-resumen-telefono" class="font-medium"></span></p>
+  <button type="button" id="adop-editar-datos" class="text-xs font-semibold text-[#EA7C2E] hover:underline pt-1">¿Usar otros datos para esta solicitud?</button>
+  </div>
+  <div id="adop-datos-editables" class="hidden space-y-3">
   <div>
   <label class="block text-sm font-medium text-gray-700" for="adop-nombre">Nombre completo *</label>
-  <input id="adop-nombre" type="text" placeholder="Tu nombre" required class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200" />
+  <input id="adop-nombre" type="text" placeholder="Tu nombre" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200" />
   </div>
   <div>
   <label class="block text-sm font-medium text-gray-700" for="adop-correo">Correo electrónico *</label>
-  <input id="adop-correo" type="email" placeholder="correo@ejemplo.com" required class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200" />
+  <input id="adop-correo" type="email" placeholder="correo@ejemplo.com" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200" />
   </div>
   <div>
   <label class="block text-sm font-medium text-gray-700" for="adop-telefono">Teléfono *</label>
-  <input id="adop-telefono" type="tel" placeholder="Ej. 987654321" required class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200" />
+  <input id="adop-telefono" type="tel" placeholder="Ej. 987654321" class="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200" />
+  </div>
   </div>
   <div>
   <label class="block text-sm font-medium text-gray-700" for="adop-mensaje">Mensaje</label>
@@ -153,11 +161,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('form-adopcion').addEventListener('submit', (e) => {
       e.preventDefault();
     });
+
+    document.getElementById('adop-editar-datos').addEventListener('click', () => {
+      document.getElementById('adop-datos-editables').classList.toggle('hidden');
+    });
   }
 
   function abrirModal(id) {
     const mascota = todasLasMascotas.find((m) => m.id === Number(id));
     if (!mascota) return;
+    const usuario = JSON.parse(localStorage.getItem('petadopt_usuario') || 'null');
     crearModal();
     const overlay = document.getElementById('modal-adopcion');
     overlay.dataset.mascotaId = String(mascota.id);
@@ -166,8 +179,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('form-adopcion').classList.remove('hidden');
     document.getElementById('modal-exito').classList.add('hidden');
     document.getElementById('modal-alerta').classList.add('hidden');
+    document.getElementById('adop-datos-editables').classList.add('hidden');
+
+    // Precargamos el resumen y los campos editables con los datos ya guardados en la sesión
+    const nombreCompleto = `${usuario?.nombres || ''} ${usuario?.apellidos || ''}`.trim();
+    document.getElementById('adop-resumen-nombre').textContent = nombreCompleto || '—';
+    document.getElementById('adop-resumen-correo').textContent = usuario?.correo || '—';
+    document.getElementById('adop-resumen-telefono').textContent = usuario?.telefono || '—';
+    document.getElementById('adop-nombre').value = nombreCompleto;
+    document.getElementById('adop-correo').value = usuario?.correo || '';
+    document.getElementById('adop-telefono').value = usuario?.telefono || '';
+
     overlay.classList.remove('hidden');
-    document.getElementById('adop-nombre').focus();
   }
 
   document.addEventListener('submit', async (e) => {
